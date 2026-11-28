@@ -1,52 +1,376 @@
-<!DOCTYPE HTML>
-<html lang="ru-ru">
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Example 01</title>
-        <link rel="stylesheet" href="css/normalize.css">
-        <script src="js/jquery.min.js"></script>
-        <script src="js/harrixListWithFilter.js"></script>
-    </head>
-    <body>
-      <p><input id="filter" type="text" placeholder="Search..." /></p>
-      <ul id="root_tree">
-        <li>Функции
-        <ul>
-          <li>По работе с матрицами
-          <ul>
-            <li>Add</li>
-            <li>Minus.</li>
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ListWithFilter — examples</title>
+    <link rel="stylesheet" href="css/normalize.css" />
+    <link rel="stylesheet" href="../src/list-with-filter.css" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <h1>ListWithFilter</h1>
+      <p>
+        Vanilla JavaScript. Open this file in a browser — no build step. Try the
+        query <strong>мат</strong> in the first list: the section stays, children
+        stay collapsed until you expand the section.
+      </p>
+
+      <section>
+        <h2>1. Default tree filter</h2>
+        <p>
+          <code>results: 'tree'</code>, <code>expandDepth: 'all'</code>,
+          <code>style: 'arrows'</code>
+        </p>
+        <div class="list-with-filter" id="demo-tree">
+          <div class="div-input">
+            <input class="input-filter" type="search" placeholder="Search…" />
+            <div class="search-icon" aria-hidden="true"></div>
+            <button type="button" class="search-clear" aria-label="Clear"></button>
+          </div>
+          <div class="buttons">
+            <a href="#" class="button-expand">Expand all</a>
+            |
+            <a href="#" class="button-collapse">Collapse all</a>
+          </div>
+          <ul class="ul-root">
+            <li>
+              Функции
+              <ul>
+                <li>
+                  По работе с матрицами
+                  <ul>
+                    <li>Add</li>
+                    <li>Minus</li>
+                  </ul>
+                </li>
+                <li>
+                  По работе с векторами
+                  <ul>
+                    <li><a href="https://harrix.org">vectortovector</a></li>
+                    <li>Findff</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              Файлы
+              <ul>
+                <li>
+                  Заголовочные
+                  <ul>
+                    <li>
+                      main.h
+                      <ul>
+                        <li>wertewrt.h</li>
+                        <li>clous.h</li>
+                      </ul>
+                    </li>
+                    <li>libary.h</li>
+                    <li>Classic</li>
+                  </ul>
+                </li>
+                <li>
+                  Еще файлы
+                  <ul>
+                    <li>Там</li>
+                    <li>векторы</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
           </ul>
+          <div class="no-results">No results</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>2. Initial expand depth</h2>
+        <p>
+          Same tree, <code>expandDepth: 1</code> (first nested level open),
+          counts on branches.
+        </p>
+        <div class="list-with-filter" id="demo-depth">
+          <div class="div-input">
+            <input class="input-filter" type="search" placeholder="Search…" />
+            <div class="search-icon" aria-hidden="true"></div>
+            <button type="button" class="search-clear" aria-label="Clear"></button>
+          </div>
+          <div class="buttons">
+            <a href="#" class="button-expand">Expand all</a>
+            |
+            <a href="#" class="button-collapse">Collapse all</a>
+          </div>
+          <ul class="ul-root">
+            <li>
+              Функции
+              <ul>
+                <li>
+                  По работе с матрицами
+                  <ul>
+                    <li>Add</li>
+                    <li>Minus</li>
+                  </ul>
+                </li>
+                <li>
+                  По работе с векторами
+                  <ul>
+                    <li>vectortovector</li>
+                    <li>Findff</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              Файлы
+              <ul>
+                <li>
+                  Заголовочные
+                  <ul>
+                    <li>main.h</li>
+                    <li>libary.h</li>
+                    <li>Classic</li>
+                  </ul>
+                </li>
+                <li>
+                  Еще файлы
+                  <ul>
+                    <li>Там</li>
+                    <li>векторы</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <div class="no-results">No results</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Search by <code>data-value</code></h2>
+        <p>
+          Visible label is <code>Add</code>, searchable value is
+          <code>Add котовлас</code>. Query <strong>кот</strong> finds that leaf.
+          Mode <code>with-sublists</code> keeps the whole subtree of a match.
+        </p>
+        <div class="list-with-filter" id="demo-value">
+          <div class="div-input">
+            <input class="input-filter" type="search" placeholder="Search…" />
+            <div class="search-icon" aria-hidden="true"></div>
+            <button type="button" class="search-clear" aria-label="Clear"></button>
+          </div>
+          <ul class="ul-root">
+            <li data-value="Функции">
+              Ф<span>ункции</span>
+              <ul>
+                <li data-value="По работе с матрицами">
+                  По <span>работе</span> с матрицами
+                  <ul>
+                    <li data-value="Add котовлас"><span>Add</span></li>
+                    <li data-value="Minus."><span>M</span>inus.</li>
+                  </ul>
+                </li>
+                <li data-value="По работе с векторами">
+                  По работе с векторами
+                  <ul>
+                    <li data-value="vectortovector">
+                      <a href="https://harrix.org">vectortovector</a>
+                    </li>
+                    <li data-value="Findff">Findff</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li data-value="Файлы">
+              Файлы
+              <ul>
+                <li data-value="Заголовочные">
+                  Заголовочные
+                  <ul>
+                    <li data-value="main.h">main.h</li>
+                    <li data-value="">libary.h</li>
+                    <li>Classic</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <div class="no-results">No results</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>4. Starts-with match</h2>
+        <p><code>match: 'starts-with'</code> + <code>searchIn: 'value'</code></p>
+        <div class="list-with-filter" id="demo-starts">
+          <div class="div-input">
+            <input class="input-filter" type="search" placeholder="Search…" />
+            <div class="search-icon" aria-hidden="true"></div>
+            <button type="button" class="search-clear" aria-label="Clear"></button>
+          </div>
+          <ul class="ul-root">
+            <li data-value="Функции">
+              Функции
+              <ul>
+                <li data-value="По работе с матрицами">
+                  По работе с матрицами
+                  <ul>
+                    <li data-value="Add котовлас">Add</li>
+                    <li data-value="Minus.">Minus.</li>
+                  </ul>
+                </li>
+                <li data-value="По работе с векторами">
+                  По работе с векторами
+                  <ul>
+                    <li data-value="vectortovector">vectortovector</li>
+                    <li data-value="Findff">Findff</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <div class="no-results">No results</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>5. Flat leaves</h2>
+        <p>
+          <code>results: 'leaves'</code> — matching leaves only, original tree
+          order.
+        </p>
+        <div class="list-with-filter" id="demo-leaves">
+          <div class="div-input">
+            <input class="input-filter" type="search" placeholder="Search…" />
+            <div class="search-icon" aria-hidden="true"></div>
+            <button type="button" class="search-clear" aria-label="Clear"></button>
+          </div>
+          <div class="buttons">
+            <a href="#" class="button-expand">Expand all</a>
+            |
+            <a href="#" class="button-collapse">Collapse all</a>
+          </div>
+          <ul class="ul-root">
+            <li>
+              Функции
+              <ul>
+                <li>
+                  По работе с матрицами
+                  <ul>
+                    <li>Add</li>
+                    <li>Minus</li>
+                  </ul>
+                </li>
+                <li>
+                  По работе с векторами
+                  <ul>
+                    <li>vectortovector</li>
+                    <li>Findff</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+            <li>
+              Файлы
+              <ul>
+                <li>
+                  Заголовочные
+                  <ul>
+                    <li>main.h</li>
+                    <li>libary.h</li>
+                    <li>Classic</li>
+                  </ul>
+                </li>
+                <li>
+                  Еще файлы
+                  <ul>
+                    <li>Там</li>
+                    <li>векторы</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
+          </ul>
+          <div class="only-li"></div>
+          <div class="no-results">No results</div>
+        </div>
+      </section>
+
+      <section>
+        <h2>6. Simple API (list + input)</h2>
+        <p>Constructor <code>new ListWithFilter('#list', '#filter', options)</code></p>
+        <p>
+          <input id="simple-filter" type="search" placeholder="Search…" />
+        </p>
+        <ul id="simple-list">
+          <li>
+            Category A
+            <ul>
+              <li>Item 1</li>
+              <li>Item 2</li>
+            </ul>
           </li>
-          <li>По работе с векторами
-          <ul>
-            <li>vectortovector</li>
-            <li>Findff</li>
-          </ul>
+          <li>
+            Category B
+            <ul>
+              <li>Item 3</li>
+              <li>Item 4</li>
+            </ul>
           </li>
         </ul>
-        </li>
-        <li>Файлы
-        <ul>
-          <li>Заголовочные
-          <ul>
-            <li>main.h</li>
-            <li>libary.h</li>
-            <li>Classic</li>
-          </ul>
-          </li>
-          <li>Еще файлы
-          <ul>
-            <li>Там</li>
-            <li>векторы</li>
-          </ul>
-          </li>
-        </ul>
-        </li>
-      </ul>
-      <script type="text/javascript">
-          $().harrixListWithFilter('#root_tree', '#filter');
-      </script>
-    </body>
+      </section>
+    </main>
+
+    <script src="../src/list-with-filter.js"></script>
+    <script>
+      new ListWithFilter("#demo-tree", {
+        style: "arrows",
+        expandDepth: "all",
+        results: "tree",
+        count: "leaves",
+        countWhileFiltering: "update",
+        showExpandCollapseAll: true,
+        rememberCollapse: true,
+      });
+
+      new ListWithFilter("#demo-depth", {
+        style: "arrows",
+        expandDepth: 1,
+        results: "tree",
+        count: "leaves",
+        countWhileFiltering: "update",
+        showExpandCollapseAll: true,
+      });
+
+      new ListWithFilter("#demo-value", {
+        style: "arrows",
+        expandDepth: 0,
+        searchIn: "value",
+        results: "with-sublists",
+        count: "all",
+      });
+
+      new ListWithFilter("#demo-starts", {
+        style: "none",
+        expandDepth: 0,
+        searchIn: "value",
+        match: "starts-with",
+        count: "leaves",
+      });
+
+      new ListWithFilter("#demo-leaves", {
+        style: "arrows",
+        expandDepth: "all",
+        results: "leaves",
+        count: "leaves",
+        showExpandCollapseAll: true,
+      });
+
+      new ListWithFilter("#simple-list", "#simple-filter", {
+        style: "arrows",
+        expandDepth: 1,
+      });
+    </script>
+  </body>
 </html>

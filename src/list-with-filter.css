@@ -1,0 +1,185 @@
+/* ListWithFilter — minimal chrome for hierarchical filterable lists */
+
+.list-with-filter {
+  max-width: 40rem;
+  margin-bottom: 2rem;
+}
+
+.list-with-filter .ul-root {
+  margin: 0 0 0.75rem;
+  padding-left: 1.125rem;
+}
+
+/* Hide nested lists until the instance is ready (avoids FOUC of a fully expanded tree). */
+.list-with-filter:not(.is-ready) .ul-root ul {
+  display: none;
+}
+
+.list-with-filter .ul-root ul {
+  margin: 0.15rem 0;
+  padding-left: 1.125rem;
+}
+
+.list-with-filter .ul-root ul.is-collapsed,
+.list-with-filter .ul-root ul[hidden] {
+  display: none;
+}
+
+.list-with-filter .ul-root li {
+  margin: 0.15rem 0;
+  line-height: 1.4;
+}
+
+.list-with-filter .ul-root.list-with-filter--arrows,
+.list-with-filter.list-with-filter--arrows .ul-root {
+  padding-left: 0;
+}
+
+.list-with-filter .ul-root.list-with-filter--arrows > li,
+.list-with-filter .ul-root.list-with-filter--arrows li {
+  list-style: none;
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.list-with-filter .ul-root.list-with-filter--arrows li.collapsed::before,
+.list-with-filter .ul-root.list-with-filter--arrows li.expanded::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.45em;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.list-with-filter .ul-root.list-with-filter--arrows li.collapsed::before {
+  border-width: 0.28rem 0 0.28rem 0.4rem;
+  border-color: transparent transparent transparent #6b7280;
+}
+
+.list-with-filter .ul-root.list-with-filter--arrows li.expanded::before {
+  border-width: 0.4rem 0.28rem 0 0.28rem;
+  border-color: #6b7280 transparent transparent transparent;
+}
+
+.list-with-filter .ul-root li.padding-left {
+  padding-left: 1.15rem;
+}
+
+.list-with-filter .count-li {
+  float: right;
+  margin-left: 0.5rem;
+  color: #6b7280;
+  font-size: 0.85em;
+}
+
+.list-with-filter .div-input,
+.list-with-filter__search {
+  position: relative;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.list-with-filter .input-filter {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.4rem 2rem 0.4rem 2rem;
+  color: #374151;
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+.list-with-filter .input-filter::placeholder {
+  color: #9ca3af;
+}
+
+.list-with-filter .input-filter:focus {
+  outline: 0;
+  border-color: #3a78bc;
+  box-shadow: 0 0 0 2px rgba(58, 120, 188, 0.15);
+}
+
+.list-with-filter .input-filter::-ms-clear {
+  display: none;
+}
+
+.list-with-filter .search-icon {
+  position: absolute;
+  top: 50%;
+  left: 0.55rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  opacity: 0.55;
+  background: no-repeat center / contain;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+}
+
+.list-with-filter .search-clear {
+  position: absolute;
+  top: 50%;
+  right: 0.4rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  transform: translateY(-50%);
+  padding: 0;
+  border: 0;
+  border-radius: 0.25rem;
+  background: transparent no-repeat center / 0.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+  cursor: pointer;
+}
+
+.list-with-filter .search-clear:hover {
+  background-color: #f3f4f6;
+}
+
+.list-with-filter .search-clear[hidden] {
+  display: none;
+}
+
+.list-with-filter .buttons {
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.list-with-filter .buttons a,
+.list-with-filter .buttons button {
+  color: #3a78bc;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.list-with-filter .buttons a:hover,
+.list-with-filter .buttons button:hover {
+  text-decoration: underline;
+}
+
+.list-with-filter .buttons[hidden],
+.list-with-filter .no-results[hidden],
+.list-with-filter .only-li[hidden] {
+  display: none;
+}
+
+.list-with-filter .no-results {
+  margin-bottom: 0.75rem;
+  color: #6b7280;
+}
+
+.list-with-filter .only-li {
+  margin-bottom: 0.75rem;
+  padding-left: 1.125rem;
+}
+
+.list-with-filter .only-li li {
+  list-style: disc;
+  margin: 0.15rem 0;
+}
